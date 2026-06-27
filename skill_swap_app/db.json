@@ -1,0 +1,401 @@
+{
+  "skills": [
+    {
+      "id": "sk1",
+      "name": "React.js",
+      "category": "Frontend",
+      "icon": "⚛️",
+      "learners": 342,
+      "mentors": 56,
+      "trending": true
+    },
+    {
+      "id": "sk2",
+      "name": "Python",
+      "category": "Backend",
+      "icon": "🐍",
+      "learners": 512,
+      "mentors": 89,
+      "trending": true
+    },
+    {
+      "id": "sk3",
+      "name": "JavaScript",
+      "category": "Frontend",
+      "icon": "📜",
+      "learners": 678,
+      "mentors": 120,
+      "trending": true
+    },
+    {
+      "id": "sk4",
+      "name": "Machine Learning",
+      "category": "AI/ML",
+      "icon": "🤖",
+      "learners": 234,
+      "mentors": 34,
+      "trending": true
+    },
+    {
+      "id": "sk5",
+      "name": "UI/UX Design",
+      "category": "Design",
+      "icon": "🎨",
+      "learners": 189,
+      "mentors": 28,
+      "trending": false
+    },
+    {
+      "id": "sk6",
+      "name": "Node.js",
+      "category": "Backend",
+      "icon": "🟢",
+      "learners": 267,
+      "mentors": 45,
+      "trending": true
+    },
+    {
+      "id": "sk7",
+      "name": "TypeScript",
+      "category": "Frontend",
+      "icon": "📘",
+      "learners": 198,
+      "mentors": 32,
+      "trending": true
+    },
+    {
+      "id": "sk8",
+      "name": "Flutter",
+      "category": "Mobile",
+      "icon": "📱",
+      "learners": 145,
+      "mentors": 22,
+      "trending": false
+    },
+    {
+      "id": "sk9",
+      "name": "Go",
+      "category": "Backend",
+      "icon": "🔵",
+      "learners": 98,
+      "mentors": 15,
+      "trending": false
+    },
+    {
+      "id": "sk10",
+      "name": "Data Science",
+      "category": "AI/ML",
+      "icon": "📊",
+      "learners": 312,
+      "mentors": 48,
+      "trending": true
+    },
+    {
+      "id": "sk11",
+      "name": "React Native",
+      "category": "Mobile",
+      "icon": "📲",
+      "learners": 167,
+      "mentors": 25,
+      "trending": false
+    },
+    {
+      "id": "sk12",
+      "name": "DevOps",
+      "category": "Infrastructure",
+      "icon": "🚀",
+      "learners": 134,
+      "mentors": 20,
+      "trending": true
+    }
+  ],
+  "mentors": [
+    {
+      "id": "m1",
+      "name": "Sarah Chen",
+      "username": "@sarahchen",
+      "avatar": null,
+      "title": "Senior React Developer",
+      "rating": 4.9,
+      "sessions": 56,
+      "skills": [
+        "React.js",
+        "TypeScript",
+        "Node.js"
+      ],
+      "xp": 4200,
+      "badge": "Top Mentor"
+    },
+    {
+      "id": "m2",
+      "name": "Marcus Rivera",
+      "username": "@marcusdev",
+      "avatar": null,
+      "title": "Python & ML Engineer",
+      "rating": 4.8,
+      "sessions": 42,
+      "skills": [
+        "Python",
+        "Machine Learning",
+        "Data Science"
+      ],
+      "xp": 3800,
+      "badge": "AI Expert"
+    },
+    {
+      "id": "m3",
+      "name": "Priya Patel",
+      "username": "@priyadesigns",
+      "avatar": null,
+      "title": "UI/UX Design Lead",
+      "rating": 4.9,
+      "sessions": 38,
+      "skills": [
+        "UI/UX Design",
+        "Figma",
+        "CSS"
+      ],
+      "xp": 3100,
+      "badge": "Design Guru"
+    },
+    {
+      "id": "m4",
+      "name": "James Wilson",
+      "username": "@jwilson",
+      "avatar": null,
+      "title": "Full-Stack Architect",
+      "rating": 4.7,
+      "sessions": 64,
+      "skills": [
+        "React.js",
+        "Node.js",
+        "DevOps"
+      ],
+      "xp": 5600,
+      "badge": "Architect"
+    },
+    {
+      "id": "m5",
+      "name": "Yuki Tanaka",
+      "username": "@yukidev",
+      "avatar": null,
+      "title": "Mobile Dev Specialist",
+      "rating": 4.8,
+      "sessions": 29,
+      "skills": [
+        "Flutter",
+        "React Native",
+        "Dart"
+      ],
+      "xp": 2700,
+      "badge": "Mobile Pro"
+    },
+    {
+      "id": "m6",
+      "name": "Aisha Mohammed",
+      "username": "@aishacodes",
+      "avatar": null,
+      "title": "Data Scientist",
+      "rating": 4.9,
+      "sessions": 35,
+      "skills": [
+        "Data Science",
+        "Python",
+        "SQL"
+      ],
+      "xp": 3400,
+      "badge": "Data Whiz"
+    }
+  ],
+  "posts": [
+    {
+      "id": "p1",
+      "author": {
+        "id": "m1",
+        "name": "Sarah Chen",
+        "username": "@sarahchen",
+        "avatar": null,
+        "title": "Senior React Developer",
+        "rating": 4.9,
+        "sessions": 56,
+        "skills": [
+          "React.js",
+          "TypeScript",
+          "Node.js"
+        ],
+        "xp": 4200,
+        "badge": "Top Mentor"
+      },
+      "channel": "general",
+      "content": "Just finished a new React course! Happy to help anyone learning hooks and state management. Drop your questions below! 🚀",
+      "upvotes": 45,
+      "comments": 12,
+      "time": "2h ago",
+      "pinned": true,
+      "trending": true
+    },
+    {
+      "id": "p2",
+      "author": {
+        "id": "m2",
+        "name": "Marcus Rivera",
+        "username": "@marcusdev",
+        "avatar": null,
+        "title": "Python & ML Engineer",
+        "rating": 4.8,
+        "sessions": 42,
+        "skills": [
+          "Python",
+          "Machine Learning",
+          "Data Science"
+        ],
+        "xp": 3800,
+        "badge": "AI Expert"
+      },
+      "channel": "python",
+      "content": "Quick tip: When working with pandas DataFrames, use `.query()` for cleaner filtering instead of chaining boolean masks. It is much more readable! 🐍",
+      "upvotes": 32,
+      "comments": 8,
+      "time": "4h ago",
+      "pinned": false,
+      "trending": true
+    },
+    {
+      "id": "p3",
+      "author": {
+        "id": "m3",
+        "name": "Priya Patel",
+        "username": "@priyadesigns",
+        "avatar": null,
+        "title": "UI/UX Design Lead",
+        "rating": 4.9,
+        "sessions": 38,
+        "skills": [
+          "UI/UX Design",
+          "Figma",
+          "CSS"
+        ],
+        "xp": 3100,
+        "badge": "Design Guru"
+      },
+      "channel": "design",
+      "content": "New design system showcase! I redesigned the SkillSwap dashboard concept. Feedback welcome! 🎨",
+      "upvotes": 67,
+      "comments": 23,
+      "time": "6h ago",
+      "pinned": true,
+      "trending": true
+    }
+  ],
+  "problems": [
+    {
+      "id": "pr1",
+      "title": "Optimize SQL query for 1M+ records",
+      "desc": "Need help optimizing a slow SQL query that joins 4 tables with 1M+ records each.",
+      "difficulty": "Hard",
+      "reward": 150,
+      "status": "open",
+      "author": {
+        "id": "user1",
+        "name": "Alex Johnson",
+        "username": "@alexjohnson"
+      },
+      "solver": null,
+      "tags": [
+        "SQL",
+        "Database",
+        "Performance"
+      ],
+      "time": "3h ago"
+    },
+    {
+      "id": "pr2",
+      "title": "CSS Grid not responsive on mobile",
+      "desc": "My CSS Grid layout breaks on mobile devices. Need help with responsive grid.",
+      "difficulty": "Easy",
+      "reward": 30,
+      "status": "in-progress",
+      "author": {
+        "name": "Mike Ross",
+        "username": "@mikeross"
+      },
+      "solver": {
+        "id": "m1",
+        "name": "Sarah Chen",
+        "username": "@sarahchen"
+      },
+      "tags": [
+        "CSS",
+        "Responsive"
+      ],
+      "time": "1d ago"
+    },
+    {
+      "id": "pr3",
+      "title": "React useEffect infinite loop",
+      "desc": "Getting infinite re-renders. I think my dependency array is wrong but cannot figure it out.",
+      "difficulty": "Medium",
+      "reward": 50,
+      "status": "solved",
+      "author": {
+        "name": "Lisa Park",
+        "username": "@lisapark"
+      },
+      "solver": {
+        "id": "m1",
+        "name": "Sarah Chen",
+        "username": "@sarahchen"
+      },
+      "tags": [
+        "React.js",
+        "Hooks"
+      ],
+      "time": "2d ago"
+    }
+  ],
+  "users": [
+    {
+      "id": "user_1782545029777",
+      "name": "Test User",
+      "email": "test@example.com",
+      "passwordHash": "$2a$10$tOmTqUJFQdyLUw6MGeeLEur3fn0VXC.njeXSmJRkxsf2R7Yzkdh2a",
+      "createdAt": "2026-06-27T07:23:49.777Z"
+    }
+  ],
+  "issues": [
+    {
+      "id": "is1",
+      "title": "Need a mentor for Advanced Kubernetes",
+      "desc": "Been stuck on Kubernetes networking for weeks. Need someone to guide me through.",
+      "tags": [
+        "Kubernetes",
+        "DevOps",
+        "Advanced"
+      ],
+      "priority": "High",
+      "status": "open",
+      "time": "1d ago",
+      "author": {
+        "name": "David Kim",
+        "username": "@davidkim"
+      }
+    },
+    {
+      "id": "is2",
+      "title": "Looking for Rust mentor",
+      "desc": "Cannot find anyone teaching Rust on the platform. Anyone interested?",
+      "tags": [
+        "Rust",
+        "Systems",
+        "Beginner"
+      ],
+      "priority": "Medium",
+      "status": "in-progress",
+      "time": "3d ago",
+      "author": {
+        "name": "Anna Schmidt",
+        "username": "@annas"
+      }
+    }
+  ]
+}
