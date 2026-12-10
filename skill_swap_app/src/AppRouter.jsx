@@ -8,6 +8,7 @@ import ProblemBountyPage from './pages/ProblemBountyPage';
 import RaiseIssuePage from './pages/RaiseIssuePage';
 import AnalyticsPage from './pages/AnalyticsPage';
 import SettingsPage from './pages/SettingsPage';
+import ProfilePage from './pages/ProfilePage';
 
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
@@ -65,7 +66,7 @@ export default function AppRouter() {
             path="/profile"
             element={
               <RequireAuth>
-                <HomePageFallback />
+                <ProfilePage />
               </RequireAuth>
             }
           />
