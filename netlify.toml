@@ -1,0 +1,4 @@
+[build]
+  base = "skill_swap_app"
+  command = "npm run build"
+  publish = "dist"
