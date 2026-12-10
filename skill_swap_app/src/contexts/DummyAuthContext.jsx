@@ -1,4 +1,2 @@
-import { createContext } from 'react';
-
-export const DummyAuthContext = createContext(null);
+export { AuthContext as DummyAuthContext } from './AuthContextData.js';
 

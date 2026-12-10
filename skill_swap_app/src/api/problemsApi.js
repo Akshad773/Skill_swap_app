@@ -13,5 +13,9 @@ export const problemsApi = {
     const res = await api.patch(`/problems/${id}`, payload);
     return res.data;
   },
+  async accept(id) {
+    const res = await api.post(`/problems/${id}/accept`);
+    return res.data;
+  },
 };
 

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   HiArrowUp,
@@ -8,64 +8,62 @@ import {
 
   HiPlus,
 } from 'react-icons/hi';
-import { channels, communityPosts } from '../data/mockData';
+import { channels } from '../data/mockData';
+import { postsApi } from '../api/postsApi';
 
 export default function CommunityPage() {
   const [activeChannel, setActiveChannel] = useState('general');
   const [newPost, setNewPost] = useState('');
-  const [localPosts, setLocalPosts] = useState(communityPosts);
+  const [localPosts, setLocalPosts] = useState([]);
   const [upvotedPosts, setUpvotedPosts] = useState(new Set());
+  const [requestError, setRequestError] = useState('');
+
+  useEffect(() => {
+    let active = true;
+    postsApi.list()
+      .then((posts) => {
+        if (active) setLocalPosts(posts);
+      })
+      .catch((error) => {
+        if (active) setRequestError(error.message || 'Could not load community posts');
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const filteredPosts = localPosts.filter(
     (post) => post.channel === activeChannel
   );
 
-  const handleUpvote = (postId) => {
-    setLocalPosts((prev) =>
-      prev.map((post) => {
-        if (post.id === postId) {
-          if (upvotedPosts.has(postId)) {
-            setUpvotedPosts((prev) => {
-              const next = new Set(prev);
-              next.delete(postId);
-              return next;
-            });
-            return { ...post, upvotes: post.upvotes - 1 };
-          } else {
-            setUpvotedPosts((prev) => new Set(prev).add(postId));
-            return { ...post, upvotes: post.upvotes + 1 };
-          }
-        }
-        return post;
-      })
-    );
+  const handleUpvote = async (postId) => {
+    setRequestError('');
+    try {
+      const result = await postsApi.vote(postId);
+      setLocalPosts((prev) => prev.map((post) =>
+        post.id === postId ? { ...post, upvotes: result.upvotes } : post
+      ));
+      setUpvotedPosts((prev) => {
+        const next = new Set(prev);
+        if (result.voted) next.add(postId);
+        else next.delete(postId);
+        return next;
+      });
+    } catch (error) {
+      setRequestError(error.message || 'Could not update your vote');
+    }
   };
 
-  const handlePost = () => {
+  const handlePost = async () => {
     if (!newPost.trim()) return;
-    const newPostObj = {
-      id: `p${Date.now()}`,
-      author: {
-        name: 'You',
-        username: '@you',
-        avatar: null,
-        title: 'Member',
-        rating: 0,
-        sessions: 0,
-        skills: [],
-        xp: 0,
-        badge: '',
-      },
-      channel: activeChannel,
-      content: newPost,
-      upvotes: 0,
-      comments: 0,
-      time: 'Just now',
-      pinned: false,
-      trending: false,
-    };
-    setLocalPosts((prev) => [newPostObj, ...prev]);
-    setNewPost('');
+    setRequestError('');
+    try {
+      const post = await postsApi.create({ channel: activeChannel, content: newPost.trim() });
+      setLocalPosts((prev) => [post, ...prev]);
+      setNewPost('');
+    } catch (error) {
+      setRequestError(error.message || 'Could not create post');
+    }
   };
 
   const channelColors = {
@@ -147,6 +145,7 @@ export default function CommunityPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.3, delay: 0.1 }}
           >
+            {requestError && <p role="alert" className="text-error">{requestError}</p>}
             <textarea
               className="composer-textarea"
               placeholder={`Share something in #${activeChannel}...`}

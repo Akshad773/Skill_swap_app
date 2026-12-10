@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   HiPlus,
@@ -6,7 +6,7 @@ import {
   HiCheck,
   HiClock,
 } from 'react-icons/hi';
-import { issues, currentUser } from '../data/mockData';
+import { issuesApi } from '../api/issuesApi';
 
 const priorityConfig = {
   High: { color: '#EF4444', bg: 'rgba(239, 68, 68, 0.1)', label: 'High', icon: '🔴' },
@@ -45,7 +45,22 @@ export default function RaiseIssuePage() {
   const [priority, setPriority] = useState('Medium');
   const [selectedTags, setSelectedTags] = useState([]);
   const [tagInput, setTagInput] = useState('');
-  const [localIssues, setLocalIssues] = useState(issues);
+  const [localIssues, setLocalIssues] = useState([]);
+  const [requestError, setRequestError] = useState('');
+
+  useEffect(() => {
+    let active = true;
+    issuesApi.list()
+      .then((items) => {
+        if (active) setLocalIssues(items);
+      })
+      .catch((error) => {
+        if (active) setRequestError(error.message || 'Could not load issues');
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const handleAddTag = (tag) => {
     if (!selectedTags.includes(tag) && selectedTags.length < 5) {
@@ -58,27 +73,25 @@ export default function RaiseIssuePage() {
     setSelectedTags((prev) => prev.filter((t) => t !== tag));
   };
 
-  const handleCreateIssue = () => {
+  const handleCreateIssue = async () => {
     if (!title.trim() || !description.trim()) return;
-    const newIssue = {
-      id: `is${Date.now()}`,
-      title,
-      desc: description,
-      tags: selectedTags,
-      priority,
-      status: 'open',
-      time: 'Just now',
-      author: {
-        name: currentUser.name,
-        username: currentUser.username,
-      },
-    };
-    setLocalIssues((prev) => [newIssue, ...prev]);
-    setTitle('');
-    setDescription('');
-    setPriority('Medium');
-    setSelectedTags([]);
-    setShowForm(false);
+    setRequestError('');
+    try {
+      const issue = await issuesApi.create({
+        title: title.trim(),
+        description: description.trim(),
+        priority,
+        tags: selectedTags,
+      });
+      setLocalIssues((prev) => [issue, ...prev]);
+      setTitle('');
+      setDescription('');
+      setPriority('Medium');
+      setSelectedTags([]);
+      setShowForm(false);
+    } catch (error) {
+      setRequestError(error.message || 'Could not create issue');
+    }
   };
 
   const filteredTags = tagOptions.filter(
@@ -228,6 +241,7 @@ export default function RaiseIssuePage() {
 
       {/* Issue List */}
       <div className="issues-list">
+        {requestError && <p role="alert" className="text-error">{requestError}</p>}
         <AnimatePresence mode="popLayout">
           {localIssues.map((issue, index) => {
             const pConfig = priorityConfig[issue.priority] || priorityConfig.Medium;

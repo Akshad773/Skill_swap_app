@@ -13,7 +13,7 @@ export default function LoginPage() {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
 
-  const from = location?.state?.from || '/';
+  const from = location?.state?.from || '/dashboard';
 
   const onSubmit = async (e) => {
     e.preventDefault();

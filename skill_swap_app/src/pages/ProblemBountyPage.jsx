@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   HiPlus,
@@ -6,7 +6,8 @@ import {
   HiClock,
   HiLightningBolt,
 } from 'react-icons/hi';
-import { problems, currentUser } from '../data/mockData';
+import { problemsApi } from '../api/problemsApi';
+import { useAuth } from '../contexts/useAuth';
 
 const difficultyColors = {
   Easy: { bg: 'rgba(16, 185, 129, 0.1)', color: '#10B981', label: 'Easy' },
@@ -39,6 +40,7 @@ const tagOptions = [
 ];
 
 export default function ProblemBountyPage() {
+  const { user: currentUser } = useAuth();
   const [showForm, setShowForm] = useState(false);
   const [title, setTitle] = useState('');
   const [desc, setDesc] = useState('');
@@ -46,7 +48,22 @@ export default function ProblemBountyPage() {
   const [reward, setReward] = useState('');
   const [selectedTags, setSelectedTags] = useState([]);
   const [tagInput, setTagInput] = useState('');
-  const [localProblems, setLocalProblems] = useState(problems);
+  const [localProblems, setLocalProblems] = useState([]);
+  const [requestError, setRequestError] = useState('');
+
+  useEffect(() => {
+    let active = true;
+    problemsApi.list()
+      .then((items) => {
+        if (active) setLocalProblems(items);
+      })
+      .catch((error) => {
+        if (active) setRequestError(error.message || 'Could not load problems');
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
 
   const handleAddTag = (tag) => {
@@ -60,35 +77,47 @@ export default function ProblemBountyPage() {
     setSelectedTags((prev) => prev.filter((t) => t !== tag));
   };
 
-  const handleCreateProblem = () => {
+  const handleCreateProblem = async () => {
     if (!title.trim() || !desc.trim() || !reward) return;
-    const newProblem = {
-      id: `pr${Date.now()}`,
-      title,
-      desc,
-      difficulty,
-      reward: parseInt(reward),
-      status: 'open',
-      author: currentUser,
-      solver: null,
-      tags: selectedTags,
-      time: 'Just now',
-    };
-    setLocalProblems((prev) => [newProblem, ...prev]);
-    setTitle('');
-    setDesc('');
-    setDifficulty('Easy');
-    setReward('');
-    setSelectedTags([]);
-    setShowForm(false);
+    setRequestError('');
+    try {
+      const problem = await problemsApi.create({
+        title: title.trim(),
+        description: desc.trim(),
+        difficulty,
+        reward: Number(reward),
+        tags: selectedTags,
+      });
+      setLocalProblems((prev) => [problem, ...prev]);
+      setTitle('');
+      setDesc('');
+      setDifficulty('Easy');
+      setReward('');
+      setSelectedTags([]);
+      setShowForm(false);
+    } catch (error) {
+      setRequestError(error.message || 'Could not create problem');
+    }
   };
 
-  const handleAcceptSolution = (problemId) => {
-    setLocalProblems((prev) =>
-      prev.map((p) =>
-        p.id === problemId ? { ...p, status: 'solved', solver: currentUser } : p
-      )
-    );
+  const handleAcceptSolution = async (problemId) => {
+    setRequestError('');
+    try {
+      const updated = await problemsApi.accept(problemId);
+      setLocalProblems((prev) => prev.map((problem) => problem.id === problemId ? updated : problem));
+    } catch (error) {
+      setRequestError(error.message || 'Could not accept this problem');
+    }
+  };
+
+  const handleMarkSolved = async (problemId) => {
+    setRequestError('');
+    try {
+      const updated = await problemsApi.patch(problemId, { status: 'solved' });
+      setLocalProblems((prev) => prev.map((problem) => problem.id === problemId ? updated : problem));
+    } catch (error) {
+      setRequestError(error.message || 'Could not mark this problem solved');
+    }
   };
 
 
@@ -237,6 +266,7 @@ export default function ProblemBountyPage() {
 
       {/* Problem List */}
       <div className="problem-list">
+        {requestError && <p role="alert" className="text-error">{requestError}</p>}
         <AnimatePresence mode="popLayout">
           {localProblems.map((problem, index) => {
             const diffStyle = difficultyColors[problem.difficulty] || difficultyColors.Easy;
@@ -338,10 +368,23 @@ export default function ProblemBountyPage() {
                   )}
 
                   {problem.status === 'in-progress' && (
-                    <div className="solver-info">
-                      <HiClock size={14} />
-                      <span>Being solved by {problem.solver?.name || 'someone'}</span>
-                    </div>
+                    <>
+                      <div className="solver-info">
+                        <HiClock size={14} />
+                        <span>Being solved by {problem.solver?.name || 'someone'}</span>
+                      </div>
+                      {problem.author.id === currentUser?.id && (
+                        <motion.button
+                          className="btn btn-accept"
+                          onClick={() => handleMarkSolved(problem.id)}
+                          whileHover={{ scale: 1.02 }}
+                          whileTap={{ scale: 0.98 }}
+                        >
+                          <HiCheck size={16} />
+                          Mark Solved
+                        </motion.button>
+                      )}
+                    </>
                   )}
 
                   {problem.status === 'solved' && problem.solver && (

@@ -13,5 +13,9 @@ export const postsApi = {
     const res = await api.patch(`/posts/${id}`, payload);
     return res.data;
   },
+  async vote(id) {
+    const res = await api.post(`/posts/${id}/vote`);
+    return res.data;
+  },
 };
 
